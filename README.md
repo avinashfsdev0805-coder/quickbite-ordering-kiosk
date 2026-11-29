@@ -1,88 +1,75 @@
-# Food Ordering Platform
+# React + TypeScript + Vite
 
-A full-stack food ordering and restaurant management system designed for a single restaurant. The platform allows customers to place orders through a self-service kiosk and enables restaurant staff to manage incoming orders and food preparation.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Project Objectives
+Currently, two official plugins are available:
 
-The goal of this project is to design, develop, test, and deploy a production-style full-stack application while building practical experience with frontend development, backend engineering, databases, testing, and deployment.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Project Scope
+## React Compiler
 
-The platform will initially include three interfaces connected through a shared backend.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-### 1. Customer Ordering Interface
-- Browse the restaurant's menu.
-- View item details and prices.
-- Add items to a shopping cart.
-- Enter a phone number during checkout.
-- Place an order and receive a unique order ID.
-- View order status.
+## Expanding the ESLint configuration
 
-### 2. Restaurant Dashboard
-- View incoming customer orders.
-- Verify order and payment status.
-- Accept and prepare orders.
-- Update order status as preparation progresses.
-- Mark orders as ready for pickup.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-### 3. Admin Interface
-- Manage menu items, descriptions, and prices.
-- Maintain the menu displayed to customers.
-- Support basic restaurant administration.
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-### 4. Backend API
-- Connect the customer, restaurant, and admin interfaces.
-- Process orders and maintain their status.
-- Store and retrieve menu and order data.
-- Provide a foundation for authentication, authorization, and payment integration.
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## Main Users
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-- **Customer:** Browses the menu and places an order.
-- **Restaurant Staff:** Receives orders and manages food preparation.
-- **Administrator:** Maintains menu information and manages the application.
+```
 
-## Order Workflow
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-1. The customer browses the menu and adds items to the cart.
-2. The customer enters a phone number and submits the order.
-3. The backend creates an order with a unique order ID.
-4. The restaurant dashboard receives the order.
-5. Staff verify payment status and accept the order.
-6. Staff prepare the food and update the order status.
-7. The customer collects the order using the order ID.
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## Planned Technology Stack
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-- **Frontend:** React, TypeScript, Vite
-- **Backend:** Java, Spring Boot, REST APIs
-- **Database:** PostgreSQL
-- **Version Control:** Git and GitHub
-- **Testing and Deployment:** To be introduced as the project develops
-
-## High-Level Architecture
-
-Customer Ordering Interface ──┐
-
-Restaurant Dashboard ──────────┼── Backend API ── Database
-
-Admin Interface ───────────────┘
-
-All three interfaces communicate with the backend API, which manages application data and business logic.
-
-## Development Approach
-
-The project will be developed incrementally, starting with repository setup and basic application structure, followed by menu management, order placement, restaurant order processing, testing, and deployment.
-
-## Project Status
-
-**In Progress** — Initial project planning and repository setup.
-
-## Future Enhancements
-
-- Staff accounts and role-based access control.
-- Real-time order updates.
-- Payment gateway integration.
-- Order history and reporting.
-- Automated testing, containerization, and cloud deployment.
-
+```
